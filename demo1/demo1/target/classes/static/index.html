@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Product Management API</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>Product Management</h1>
+
+    <div id="status" class="status"></div>
+
+    <!-- POST (Add) & PUT (Update) -->
+    <section class="card">
+      <h2>Add / Update Product</h2>
+      <form id="productForm" class="form-grid">
+        <input type="number" id="productId" placeholder="Product ID" required />
+        <input type="text" id="productName" placeholder="Product Name" required />
+        <input type="text" id="category" placeholder="Category" required />
+        <input type="number" step="0.01" id="price" placeholder="Price" required />
+        <div class="btn-group">
+          <button type="submit" class="btn btn-add">Add (POST)</button>
+          <button type="button" id="updateBtn" class="btn btn-update">Update (PUT)</button>
+          <button type="reset" class="btn btn-secondary">Clear</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- GET by ID & DELETE by ID -->
+    <section class="card">
+      <h2>Find or Delete by ID</h2>
+      <div class="search-row">
+        <input type="number" id="searchId" placeholder="Enter Product ID (e.g. 5)" />
+        <button type="button" id="getByIdBtn" class="btn btn-info">Get by ID (GET)</button>
+        <button type="button" id="deleteByIdBtn" class="btn btn-delete">Delete by ID (DELETE)</button>
+        <button type="button" id="getAllBtn" class="btn btn-secondary">Show All (GET)</button>
+      </div>
+      <div id="singleResult" class="single-result hidden"></div>
+    </section>
+
+    <!-- GET All Table -->
+    <section class="card">
+      <h2>All Products</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Product Name</th>
+            <th>Category</th>
+            <th>Price</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="productTableBody"></tbody>
+      </table>
+    </section>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
